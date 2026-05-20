@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Apoyo Profesoral - Gestion Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Nuevo Apoyo Institucional</h1>
+    <a href="{{ url_for('apoyo_profesoral.list') }}" class="btn btn-secondary">← Volver al listado</a>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('apoyo_profesoral.create') }}" class="crud-form">
+        
+        <!-- SELECT PARA ESTUDIOS -->
+        <div class="form-group">
+            <label for="estudios">Estudio *</label>
+            <select class="form-select" name="estudios" required>
+                <option value="">-- Seleccione Estudio --</option>
+                {% for e in estudios %}
+                    <option value="{{ e.id }}"
+                        {{ 'selected' if registro and registro.estudios == e.id }}>
+                        {{ e.titulo }} ({{ e.id }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="con_apoyo">Cuenta con Apoyo *</label>
+            <select class="form-select" name="con_apoyo" required>
+                <option value="">-- Seleccione --</option>
+                <option value="1">Si</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="institucion">Institucion *</label>
+            <input type="text" id="institucion" name="institucion" maxlength="45" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="tipo">Tipo de Apoyo *</label>
+            <input type="text" id="tipo" name="tipo" maxlength="45" required>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a href="{{ url_for('apoyo_profesoral.list') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

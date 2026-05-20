@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Líneas de Investigación - Gestión Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Líneas de Investigación</h1>
+    <a href="{{ url_for('linea_investigacion.create') }}" class="btn btn-primary">
+        <span class="icon">+</span> Nueva Línea de Investigación
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linea in lineas %}
+            <tr>
+                <td data-label="ID">{{ linea.id }}</td>
+                <td data-label="Nombre">{{ linea.nombre }}</td>
+                <td data-label="Descripción">{{ linea.descripcion[:50] }}{% if linea.descripcion|length > 50 %}...{% endif %}</td>
+                <td class="actions">
+                    <a href="{{ url_for('linea_investigacion.detail', id=linea.id) }}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{{ url_for('linea_investigacion.edit', id=linea.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <form method="POST" action="{{ url_for('linea_investigacion.delete', id=linea.id) }}" class="inline-form" onsubmit="return confirm('¿Está seguro de eliminar esta línea?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center">No hay líneas de investigación registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

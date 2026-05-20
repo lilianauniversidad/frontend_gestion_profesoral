@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Línea de Investigación - Gestión Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Nueva Línea de Investigación</h1>
+    <a href="{{ url_for('linea_investigacion.list') }}" class="btn btn-secondary">← Volver al listado</a>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('linea_investigacion.create') }}" class="crud-form">
+        <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" required maxlength="45">
+            <small class="form-help">Ejemplo: Tecnologías Emergentes, Educación Superior</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="descripcion">Descripción *</label>
+            <textarea id="descripcion" name="descripcion" required maxlength="256" rows="4"></textarea>
+            <small class="form-help">Descripción detallada de la línea de investigación</small>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{{ url_for('linea_investigacion.list') }}" class="btn btn-secondary">❌ Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

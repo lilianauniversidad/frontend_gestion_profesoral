@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Experiencia Laboral - Gestion Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Experiencia Laboral y Profesional</h1>
+    <a href="{{ url_for('experiencia.create') }}" class="btn btn-primary">+ Nueva Experiencia</a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Docente (Cedula)</th>
+                <th>Cargo</th>
+                <th>Institucion</th>
+                <th>Tipo</th>
+                <th>Fecha Inicio</th>
+                <th>Fecha Fin</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for experiencia in experiencias %}
+            <tr>
+                <td>{{ experiencia.id }}</td>
+                <td>{{ experiencia.docente }}</td>
+                <td>{{ experiencia.nombre_cargo }}</td>
+                <td>{{ experiencia.institucion }}</td>
+                <td>{{ experiencia.tipo }}</td>
+                <td>{{ experiencia.fecha_inicio }}</td>
+                <td>{{ experiencia.fecha_fin or 'Actual' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('experiencia.detail', id=experiencia.id) }}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{{ url_for('experiencia.edit', id=experiencia.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <form method="POST" action="{{ url_for('experiencia.delete', id=experiencia.id) }}" class="inline-form" onsubmit="return confirm('Esta seguro de eliminar esta experiencia?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center">No hay experiencias registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

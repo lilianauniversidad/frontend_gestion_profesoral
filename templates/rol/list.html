@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Roles - Gestion Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Roles del Sistema</h1>
+    <a href="{{ url_for('rol.create') }}" class="btn btn-primary">+ Nuevo Rol</a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripcion</th>
+                <th>Activo</th>
+                <th>Fecha Creacion</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rol in roles %}
+            <tr>
+                <td>{{ rol.id }}</td>
+                <td>{{ rol.nombre }}</td>
+                <td>{{ rol.descripcion or 'N/A' }}</td>
+                <td>
+                    {% if rol.activo %}
+                    <span class="badge badge-success">Activo</span>
+                    {% else %}
+                    <span class="badge badge-danger">Inactivo</span>
+                    {% endif %}
+                </td>
+                <td>{{ rol.fecha_creacion }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('rol.detail', id=rol.id) }}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{{ url_for('rol.edit', id=rol.id) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <form method="POST" action="{{ url_for('rol.delete', id=rol.id) }}" class="inline-form" onsubmit="return confirm('Esta seguro de eliminar este rol?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No hay roles registrados</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

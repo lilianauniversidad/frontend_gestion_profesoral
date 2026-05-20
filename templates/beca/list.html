@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Becas - Gestion Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Becas Otorgadas a Docentes</h1>
+    <a href="{{ url_for('beca.create') }}" class="btn btn-primary">+ Nueva Beca</a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Estudio (ID)</th>
+                <th>Tipo</th>
+                <th>Institucion</th>
+                <th>Fecha Inicio</th>
+                <th>Fecha Fin</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for beca in becas %}
+            <tr>
+                <td>{{ beca.estudios }}</td>
+                <td>{{ beca.tipo }}</td>
+                <td>{{ beca.institucion }}</td>
+                <td>{{ beca.fecha_inicio }}</td>
+                <td>{{ beca.fecha_fin or 'Vigente' }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('beca.detail', estudios=beca.estudios) }}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{{ url_for('beca.edit', estudios=beca.estudios) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <form method="POST" action="{{ url_for('beca.delete', estudios=beca.estudios) }}" class="inline-form" onsubmit="return confirm('Esta seguro de eliminar esta beca?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No hay becas registradas</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Apoyo Profesoral - Gestion Profesoral{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Apoyos Institucionales para Estudios</h1>
+    <a href="{{ url_for('apoyo_profesoral.create') }}" class="btn btn-primary">+ Nuevo Apoyo</a>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Estudio (ID)</th>
+                <th>Con Apoyo</th>
+                <th>Institucion</th>
+                <th>Tipo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apoyo in apoyos %}
+            <tr>
+                <td>{{ apoyo.estudios }}</td>
+                <td>{{ 'Si' if apoyo.con_apoyo == 1 else 'No' }}</td>
+                <td>{{ apoyo.institucion }}</td>
+                <td>{{ apoyo.tipo }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('apoyo_profesoral.detail', estudios=apoyo.estudios) }}" class="btn btn-sm btn-info">Ver</a>
+                    <a href="{{ url_for('apoyo_profesoral.edit', estudios=apoyo.estudios) }}" class="btn btn-sm btn-warning">Editar</a>
+                    <form method="POST" action="{{ url_for('apoyo_profesoral.delete', estudios=apoyo.estudios) }}" class="inline-form" onsubmit="return confirm('Esta seguro de eliminar este apoyo?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No hay apoyos profesorales registrados</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
